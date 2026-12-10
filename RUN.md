@@ -36,7 +36,8 @@ Outputs: `MyDrive/bryclabs_runs/final_v1/` (json/, overlays/, timings.csv, eval/
 hybrid off (A) and on (B), re-runs the notes agreement with the fixed notes reader, and writes `ab_pack.zip`.
 If B recovers damage without new false alarms, set `HYBRID_RESCUE = True` in the pitch notebook.
 
-## C. Laptop (Windows / Linux / macOS, Python 3.10+)
+## C. Laptop (Windows / Linux / macOS, Python 3.10–3.12)
+Step-by-step guide with troubleshooting: README, section "Run it on your laptop". Short version:
 ```
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (Linux/macOS: source .venv/bin/activate)
@@ -51,13 +52,13 @@ python scripts/run_dataset.py --data "D:\path\to\dataset" --out outputs\run1 --s
 ## Commands
 | What | Command |
 |---|---|
-| tests (no API needed) | `PYTHONPATH=src:tests pytest -q tests` |
+| tests (no API needed) | `python -m pytest` (after `pip install -e . --no-deps`) |
 | UI | `python app/gradio_app.py [--share]` |
 | one case | `python scripts/run_case.py <case_folder> --mode interactive` |
 | many cases | `python scripts/run_dataset.py --data <dataset> --out <dir> [--sample 30] [--concurrency 8]` |
 | latency | `python scripts/run_dataset.py --data <dataset> --out <dir> --sample 15 --seed 7 --concurrency 1 --stage-local` |
 | pick models | `python scripts/benchmark_models.py --data <dataset> --n 20 --pass1 <m1> <m2> --verify <m3>` |
-| evaluation | `PYTHONPATH=src python eval/evaluate.py summary\|latency\|notes\|stability\|review-sheet\|review-score\|perturb ...` |
+| evaluation | `python eval/evaluate.py summary\|latency\|notes\|stability\|review-sheet\|review-score\|perturb ...` |
 
 ## Switches (environment variables)
 `DAMAGELENS_PASS1_MODEL`, `DAMAGELENS_VERIFY_MODEL`, `DAMAGELENS_GROUP_MODEL` change the models.

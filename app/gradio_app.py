@@ -24,6 +24,12 @@ if str(REPO / "src") not in sys.path:          # works without `pip install -e .
 OUT_DIR = REPO / "outputs" / "ui"
 os.environ.setdefault("DAMAGELENS_OVERLAY_DIR", str(OUT_DIR / "overlays"))
 
+try:  # GEMINI_API_KEY and model overrides from <repo>/.env, like the scripts
+    from dotenv import load_dotenv
+    load_dotenv(REPO / ".env")
+except ImportError:
+    pass
+
 import gradio as gr  # noqa: E402
 
 try:  # real pipeline; the stub only for UI development / tests (DAMAGELENS_PIPELINE=stub)
@@ -31,7 +37,10 @@ try:  # real pipeline; the stub only for UI development / tests (DAMAGELENS_PIPE
         raise ImportError("stub requested")
     from damagelens.pipeline import analyze_case_stream  # type: ignore  # noqa: E402
     PIPELINE = "pipeline"
-except ImportError:
+except ImportError as _e:
+    if os.environ.get("DAMAGELENS_PIPELINE") != "stub":
+        print(f"WARNING: real pipeline not importable ({_e}); the UI uses the STUB (fake results). "
+              "Run `pip install -r requirements.txt` to fix.", file=sys.stderr, flush=True)
     from damagelens.pipeline_stub import analyze_case_stream  # noqa: E402
     PIPELINE = "stub"
 from damagelens.prep.io import list_case_images  # noqa: E402
