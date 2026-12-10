@@ -21,6 +21,24 @@ Faces are blurred on the machine before any photo is sent to a model. Nothing is
 time or coverage verdict. Unknown values stay `null`, and every value carries a status: `visible`, `inferred` or
 `not_assessable`.
 
+## Example results
+Evidence images produced by DamageLens on the BrycLabs evaluation dataset. Each image is the original photo with the
+system's output drawn on it: **coloured** = verified damage (label: type · component · check votes),
+**grey dashed** = a first-pass finding that the crop checks **rejected**.
+
+| | |
+|:---:|:---:|
+| <img src="docs/images/result_pipe_leak.jpg" width="380"> | <img src="docs/images/result_window_rejected.jpg" width="380"> |
+| **Leaking pipe:** moisture indicators on the pipe, 2/2 checks, low uncertainty | **False alarm caught:** window condensation proposed by pass 1, rejected by verification |
+| <img src="docs/images/result_break_detachment.jpg" width="380"> | <img src="docs/images/result_coating_failure.jpg" width="380"> |
+| **Broken part:** one break confirmed (2/2), two look-alike findings rejected | **Coating failure on a wall:** the shaded mask gives the measured area and shape |
+
+**Sample input cases** in [`samples/cases/`](samples/cases/) (synthetic test images, also in the UI's example
+dropdown): a blurry photo that the quality gate stops with retake advice and no API call, a wall crack photographed
+twice (grouped into one damage), and a crack the user circled in red (the mark is detected).
+
+<img src="docs/images/samples_synthetic.jpg" width="760">
+
 ## Results (full run: 254 cases, 724 photos, Colab T4)
 | | |
 |---|---|
@@ -162,7 +180,8 @@ docs/                      PDFs (how it works, architecture, code), PLAN.md, his
 - Model boxes are sometimes shifted. Components and materials are the weakest fields and are marked uncertain when
   the checks disagree.
 - Sizes are relative to the image unless a scale reference is visible.
-- The BrycLabs dataset is not included in this repository. The executed notebooks show a few evidence images from it.
+- The BrycLabs dataset is not included in this repository. Only evidence images of a few cases are shown (above and in
+  the executed notebooks).
 
 ---
 Built at the Campus Founders Hackathon 2026 for the BrycLabs challenge.
