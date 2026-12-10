@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "damagelens"
+version = "1.1.0"
+description = "Evidence-first, low-latency feature extraction from building-damage photos (BrycLabs challenge)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pillow", "pillow-heif", "opencv-python-headless", "imagehash", "pyyaml", "pydantic>=2",
+                "google-genai>=1.30", "python-dotenv", "pandas", "tqdm"]
+
+[project.optional-dependencies]
+rarity = ["torch", "transformers"]      # Eye 1 rarity map + fallback matching (preinstalled on Colab)
+ui = ["gradio>=5,<7"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+damagelens = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

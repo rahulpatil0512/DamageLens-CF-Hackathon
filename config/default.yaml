@@ -1,0 +1,126 @@
+# DamageLens configuration: ONE file for the whole pipeline.
+# Read by cfg.py (Gemini, verification, rules) and by settings.py (Phase A, gate, Eye 1, masks, overlays);
+# settings.py deep-merges this file over its own defaults, so every key below wins.
+
+pipeline_version: "1.1.0"
+
+models:
+  # Exact names must match the model dropdown in Google AI Studio. Pick them with
+  # scripts/benchmark_models.py. Override at runtime with env DAMAGELENS_PASS1_MODEL / DAMAGELENS_VERIFY_MODEL.
+  pass1: "gemini-3.5-flash"          # main eye: scene + findings + boxes (quality matters most)
+  verify: "gemini-3.5-flash-lite"    # yes/no re-checks on crops (speed matters most)
+  group: null                        # case-level duplicate grouping; null = same model as pass1
+  thinking_level: "minimal"          # minimal | low | medium | high ; falls back automatically if unsupported
+  temperature: 0.0
+  seed: 42
+  pass1_media_resolution: null       # null | MEDIA_RESOLUTION_LOW | MEDIA_RESOLUTION_MEDIUM | MEDIA_RESOLUTION_HIGH
+  verify_media_resolution: null
+  max_output_tokens_pass1: 2048
+  max_output_tokens_verify: 768
+  max_output_tokens_group: 512
+  group_media_resolution: null
+  # Optional cost estimate: EUR per 1M tokens. Leave null if unknown; cost is then reported as null.
+  price_eur_per_1m: {}               # e.g. {"gemini-3.5-flash": {"in": 0.30, "out": 2.50}}
+
+api:
+  timeout_s: 15
+  retries: 1                         # one retry on 429 / 5xx / timeout
+  max_concurrency: 32                # global semaphore for all Gemini calls in one process
+
+images:
+  api_max_side: 1536                 # pass-1 image (member: prep/encode)
+  crop_close_pad: 0.15
+  crop_context_pad: 0.60
+  crop_max_side: 1024
+  crop_min_side_px: 256
+
+verification:
+  n_paraphrases: 3
+  keep_threshold: 0.66               # share of "yes" answers needed to keep a concept (2 of 3)
+  jitter: 0.05                       # +-5% seeded crop shift/scale per paraphrase
+  max_findings_per_image: 5
+  max_lookalikes: 2
+  early_stop: true                   # stop at the 2nd answer when the 3rd cannot change any decision
+  any_damage_check: true             # whole-image check needed before claiming "no_damage_visible"
+  any_damage_max_photos: 4           # the check runs on every usable photo (up to this many)
+  no_damage_max_any_yes: 0           # "no damage" only if NO whole-photo check answered yes/unclear
+
+rescue:                              # HYBRID (Eye 1 proposes, Gemini verifies). Off by default; env DAMAGELENS_RESCUE=1
+  enabled: false
+  min_any_yes: 1                     # run only when nothing was confirmed but the whole-photo check said "damage"
+  max_photos: 2                      # best-quality usable photos
+  regions_per_photo: 2               # top rarity hotspots per photo
+  min_side: 0.30                     # zoom region at least 30% of the photo side (context for the model)
+  pad: 0.35
+  max_findings_per_region: 2
+  unanimous: true                    # a rescued finding must be confirmed by every check that answered
+
+grouping:
+  enabled: true                      # one Set-of-Mark call: which numbered boxes show the same physical damage
+  min_photos: 2                      # only call when findings come from >= 2 photos (single photo: box overlap only)
+  image_max_side: 768                # small marked copies of the photos (faces already blurred)
+  max_photos: 20
+  max_group: 12                      # a larger group from the model is treated as a failed answer
+  same_photo_iou: 0.5                # same photo + strong box overlap = same damage (no model needed)
+  same_photo_containment: 0.8
+
+features:
+  rarity_support_min: 0.20           # share of top-5% rarity patches inside a box to count as support
+  severity:
+    minor_area: 0.02
+    moderate_area: 0.10
+    moderate_max_regions: 3
+  # Additive uncertainty score (0..1). Every term that adds to it also adds a reason in the JSON.
+  uncertainty_weights:
+    damage_disagreement: 0.40        # x share of verifier answers that did NOT confirm damage
+    concept_disagreement: 0.20       # x share of answers that did not confirm the visible details
+    low_quality: 0.15                # x (1 - image quality)
+    occlusion: 0.10                  # x occluded share of the photo
+    no_rarity_support: 0.05
+    lookalike: 0.15                  # per look-alike (shadow, joint, dirt...) the verifier also saw
+    degraded: 0.15
+    component_uncertain: 0.10
+    material_uncertain: 0.05
+    preliminary: 0.30
+    unverified: 0.30
+    rescue: 0.10                     # found only after zooming into a rarity hotspot
+  uncertainty_levels: {low: 0.15, medium: 0.35}   # u < 0.15 low, < 0.35 medium, else high
+
+merge:
+  embed_cosine_min: 0.75             # same damage across photos needs crop-embedding similarity >= this
+  vote_min_share: 0.60               # weighted vote share needed for a confident categorical value
+  detail_px_norm: 300                # detail = min(1, sqrt(box area px) / 300)
+  corroboration_factor: 0.8          # uncertainty x 0.8 when the damage is verified in >= 2 photos
+
+gate:
+  # lead (case status)
+  no_damage_max_occlusion: 0.40
+  analyse_soft_blocked: true         # photos blocked only for blur/light/size are still analysed (degraded) when the
+  soft_block_reasons: [blurry, dark, bright, glare, low_resolution]   # case has good photos too; never for "no damage"
+  degraded_allowed_in_batch: true
+  max_retake_rounds: 2
+  # member (photo quality gate, prep/quality.py + gate.py)
+  min_short_side_hard: 480           # px; below -> BLOCK (low_resolution)
+  min_short_side_soft: 720           # px; below -> warning
+  sharp_hard: 0.15                   # tile sharpness (p90 of informative tiles); below -> BLOCK (blurry)
+  sharp_soft: 0.30
+  lum_hard: [0.05, 0.95]             # mean luminance outside -> BLOCK (dark / bright)
+  lum_soft: [0.15, 0.85]
+  clip_hard: 0.50                    # share of clipped pixels -> BLOCK
+  occl_hard: 0.70                    # occluded share (from pass 1) -> BLOCK
+  occl_soft: 0.40
+
+# ---------------------------------------------------------------- member modules (Phase A, Eye 1, masks, overlays)
+api_max_side: 1536                   # pass-1 image long side (same as images.api_max_side)
+api_jpeg_quality: 90
+work_max_side: 1024                  # quality / marks / GrabCut work copy
+rarity:
+  model: "facebook/dinov2-with-registers-small"
+  long_side: 448
+  k_fraction: 0.03
+  exclude_radius: 1
+mask:
+  method: grabcut                    # grabcut | sam2 (GPU, optional) | box
+  iters: 3
+viz:
+  long_side: 1280

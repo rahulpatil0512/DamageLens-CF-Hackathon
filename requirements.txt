@@ -1,0 +1,17 @@
+# Laptop install: pip install -r requirements.txt && pip install -e . --no-deps
+# (Colab: torch, transformers, opencv and pandas are preinstalled; the notebook installs only what is missing.)
+numpy
+opencv-python-headless
+pillow
+pillow-heif
+imagehash
+pyyaml
+pydantic>=2
+google-genai>=1.30
+python-dotenv
+pandas
+tqdm
+torch
+transformers
+gradio>=5,<7
+pytest

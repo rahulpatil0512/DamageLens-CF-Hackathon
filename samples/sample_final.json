@@ -1,0 +1,445 @@
+{
+  "schema_version": "2.0",
+  "case_id": "16b7wdh_snapped_my_toilet_supply_valve_right_at_the_pipe",
+  "stage": "final",
+  "case_status": "damage_found",
+  "damage_present": "yes",
+  "images": [
+    {
+      "image_id": "image_01",
+      "file": {
+        "format": "jpeg",
+        "width": 3024,
+        "height": 4032,
+        "capture_time": null
+      },
+      "quality": {
+        "sharpness": 0.637,
+        "exposure": 0.994,
+        "resolution": 1.0,
+        "overall": 0.858,
+        "warnings": []
+      },
+      "gate": {
+        "status": "PASS",
+        "reasons": [],
+        "degraded": false
+      },
+      "image_score": 0.53,
+      "scene": {
+        "relevant": true,
+        "indoor": true,
+        "room_type": "bathroom",
+        "framing": "close_up",
+        "building_parts_visible": [
+          "wall",
+          "floor",
+          "skirting_board",
+          "tile",
+          "grout",
+          "valve_fitting",
+          "pipe",
+          "toilet"
+        ],
+        "occluded_fraction": 0.05,
+        "scale_reference": null
+      },
+      "user_mark": {
+        "present": false,
+        "bbox_norm": null
+      },
+      "faces_blurred": 0,
+      "duplicate_of": null,
+      "damage_visible_pass1": "yes",
+      "possible_false_alarms": [
+        "Shadow cast by the wall and baseboard onto the upper wall area",
+        "Natural marble/stone pattern variation in the ceramic floor tiles"
+      ],
+      "overlay_file": "16b7wdh_snapped_my_toilet_supply_valve_right_at_the_pipe__image_01.jpg"
+    }
+  ],
+  "images_excluded": [],
+  "damages": [
+    {
+      "damage_id": "d1",
+      "visual_damage_type": {
+        "value": "staining",
+        "status": "visible",
+        "confidence": 0.824,
+        "secondary_types": []
+      },
+      "claim_categories": [
+        {
+          "value": "water_damage",
+          "status": "inferred"
+        },
+        {
+          "value": "walls_ceiling",
+          "status": "inferred"
+        }
+      ],
+      "component": {
+        "value": "wall",
+        "status": "visible",
+        "confidence": null,
+        "verified": "2/2",
+        "uncertain": false,
+        "alternatives": []
+      },
+      "material": {
+        "value": "painted_plaster",
+        "status": "inferred",
+        "confidence": null,
+        "verified": "2/2",
+        "uncertain": false,
+        "alternatives": []
+      },
+      "visible_concepts": [
+        {
+          "concept": "dark_discoloration",
+          "description": "dark grey or black discoloured area",
+          "agreement": "2/2"
+        }
+      ],
+      "location": {
+        "description": "centre of the image, on the wall",
+        "best_view": {
+          "image_id": "image_01",
+          "bbox_norm": [
+            0.075,
+            0.316,
+            0.638,
+            0.452
+          ]
+        },
+        "inside_user_mark": null,
+        "views": [
+          {
+            "image_id": "image_01",
+            "bbox_norm": [
+              0.075,
+              0.316,
+              0.638,
+              0.452
+            ]
+          }
+        ]
+      },
+      "measurements": {
+        "area_share_image": 0.0769,
+        "area_share_box": 1.0,
+        "elongation": 3.12,
+        "region_count": 1,
+        "width_class": null,
+        "absolute_size": null,
+        "mask_method": "box"
+      },
+      "severity": {
+        "visible_extent_class": "moderate",
+        "basis": "damaged area about 7.7% of the image, 1 region (visible extent only, no structural assessment)"
+      },
+      "insurer_indicators": {
+        "active_moisture": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "onset": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "previous_repair": {
+          "value": null,
+          "status": "not_assessable"
+        }
+      },
+      "evidence": {
+        "observation": "Dark discoloration and brownish staining along the lower section of the wall above the baseboard.",
+        "rarity_support": false,
+        "verification_agreement": "2/2",
+        "lookalike_flags": [],
+        "source_images": [
+          {
+            "image_id": "image_01",
+            "weight": 1.0
+          }
+        ],
+        "overlay_file": "16b7wdh_snapped_my_toilet_supply_valve_right_at_the_pipe__image_01.jpg"
+      },
+      "uncertainty": {
+        "level": "medium",
+        "score": 0.176,
+        "reasons": [
+          "verification checks partly disagree that damage is visible",
+          "no independent support from the rarity map"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "damage_id": "d2",
+      "visual_damage_type": {
+        "value": "break_detachment",
+        "status": "visible",
+        "confidence": 0.924,
+        "secondary_types": []
+      },
+      "claim_categories": [
+        {
+          "value": "plumbing",
+          "status": "inferred"
+        }
+      ],
+      "component": {
+        "value": "valve_fitting",
+        "status": "visible",
+        "confidence": null,
+        "verified": "3/3",
+        "uncertain": false,
+        "alternatives": []
+      },
+      "material": {
+        "value": "metal_steel",
+        "status": "inferred",
+        "confidence": null,
+        "verified": "3/3",
+        "uncertain": false,
+        "alternatives": []
+      },
+      "visible_concepts": [
+        {
+          "concept": "loose_fitting",
+          "description": "fitting, cover or element visibly loose or hanging",
+          "agreement": "3/3"
+        }
+      ],
+      "location": {
+        "description": "centre of the image, on the valve fitting",
+        "best_view": {
+          "image_id": "image_01",
+          "bbox_norm": [
+            0.574,
+            0.595,
+            0.727,
+            0.725
+          ]
+        },
+        "inside_user_mark": null,
+        "views": [
+          {
+            "image_id": "image_01",
+            "bbox_norm": [
+              0.574,
+              0.595,
+              0.727,
+              0.725
+            ]
+          }
+        ]
+      },
+      "measurements": {
+        "area_share_image": 0.0025,
+        "area_share_box": 0.1262,
+        "elongation": 1.19,
+        "region_count": 2,
+        "width_class": null,
+        "absolute_size": null,
+        "mask_method": "grabcut"
+      },
+      "severity": {
+        "visible_extent_class": "moderate",
+        "basis": "damaged area about 0.2% of the image, 2 regions (visible extent only, no structural assessment)"
+      },
+      "insurer_indicators": {
+        "active_moisture": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "onset": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "previous_repair": {
+          "value": null,
+          "status": "not_assessable"
+        }
+      },
+      "evidence": {
+        "observation": "Metallic escutcheon plate is detached and lying loose on the tile floor.",
+        "rarity_support": false,
+        "verification_agreement": "3/3",
+        "lookalike_flags": [],
+        "source_images": [
+          {
+            "image_id": "image_01",
+            "weight": 1.0
+          }
+        ],
+        "overlay_file": "16b7wdh_snapped_my_toilet_supply_valve_right_at_the_pipe__image_01.jpg"
+      },
+      "uncertainty": {
+        "level": "low",
+        "score": 0.076,
+        "reasons": [
+          "no independent support from the rarity map"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "damage_id": "d3",
+      "visual_damage_type": {
+        "value": "staining",
+        "status": "visible",
+        "confidence": 0.774,
+        "secondary_types": []
+      },
+      "claim_categories": [
+        {
+          "value": "walls_ceiling",
+          "status": "inferred"
+        }
+      ],
+      "component": {
+        "value": "tile",
+        "status": "inferred",
+        "confidence": null,
+        "verified": "1/3",
+        "uncertain": true,
+        "alternatives": []
+      },
+      "material": {
+        "value": "ceramic",
+        "status": "inferred",
+        "confidence": null,
+        "verified": "1/3",
+        "uncertain": true,
+        "alternatives": []
+      },
+      "visible_concepts": [
+        {
+          "concept": "yellow_brown_stain",
+          "description": "yellow or brown stain on a surface",
+          "agreement": "3/3"
+        }
+      ],
+      "location": {
+        "description": "centre of the image, on the tile",
+        "best_view": {
+          "image_id": "image_01",
+          "bbox_norm": [
+            0.381,
+            0.556,
+            0.501,
+            0.706
+          ]
+        },
+        "inside_user_mark": null,
+        "views": [
+          {
+            "image_id": "image_01",
+            "bbox_norm": [
+              0.381,
+              0.556,
+              0.501,
+              0.706
+            ]
+          }
+        ]
+      },
+      "measurements": {
+        "area_share_image": 0.0013,
+        "area_share_box": 0.0748,
+        "elongation": 1.4,
+        "region_count": 1,
+        "width_class": null,
+        "absolute_size": null,
+        "mask_method": "grabcut"
+      },
+      "severity": {
+        "visible_extent_class": "minor",
+        "basis": "damaged area about 0.1% of the image, 1 region (visible extent only, no structural assessment)"
+      },
+      "insurer_indicators": {
+        "active_moisture": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "onset": {
+          "value": null,
+          "status": "not_assessable"
+        },
+        "previous_repair": {
+          "value": null,
+          "status": "not_assessable"
+        }
+      },
+      "evidence": {
+        "observation": "Yellowish and dark brown staining around the pipe penetration in the tile floor.",
+        "rarity_support": false,
+        "verification_agreement": "3/3",
+        "lookalike_flags": [],
+        "source_images": [
+          {
+            "image_id": "image_01",
+            "weight": 1.0
+          }
+        ],
+        "overlay_file": "16b7wdh_snapped_my_toilet_supply_valve_right_at_the_pipe__image_01.jpg"
+      },
+      "uncertainty": {
+        "level": "medium",
+        "score": 0.226,
+        "reasons": [
+          "no independent support from the rarity map",
+          "component uncertain",
+          "material uncertain"
+        ]
+      },
+      "verified": true
+    }
+  ],
+  "verification": {
+    "pass1_findings": 3,
+    "kept": 3,
+    "rejected": [],
+    "status": "done",
+    "any_damage_check": null,
+    "grouping": "overlap_only"
+  },
+  "case_summary": {
+    "text": "3 damages: staining on the wall (painted plaster), seen in 1 photo; break detachment on the valve fitting (metal steel), seen in 1 photo; staining on the tile (ceramic), seen in 1 photo.",
+    "damage_count": 3,
+    "images_used": 1
+  },
+  "limitations": [
+    "Cause, cost and insurance coverage are not assessed from images",
+    "No scale reference visible: sizes are relative to the image"
+  ],
+  "retake_advice": [],
+  "run": {
+    "pipeline_version": "0.5.0",
+    "taxonomy_version": "0.1",
+    "models": {
+      "pass1": "gemini-3.5-flash",
+      "verify": "gemini-3.5-flash-lite",
+      "group": "gemini-3.5-flash"
+    },
+    "timings_ms": {
+      "prepare": 9842,
+      "gate": 0,
+      "pass1_and_rarity": 8557,
+      "rarity_max": 371,
+      "preliminary_build": 1,
+      "preliminary_at": 18403,
+      "verify_and_masks": 18591,
+      "features_and_merge": 14,
+      "overlays": 1987,
+      "total": 38996
+    },
+    "api_calls": 11,
+    "tokens_in": 20966,
+    "tokens_out": 1636,
+    "cost_eur_est": null,
+    "mode": "batch"
+  }
+}

@@ -1,0 +1,1252 @@
+{
+  "$defs": {
+    "BestView": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "image_id",
+        "bbox_norm"
+      ],
+      "title": "BestView",
+      "type": "object"
+    },
+    "CaseSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "damage_count": {
+          "title": "Damage Count",
+          "type": "integer"
+        },
+        "images_used": {
+          "title": "Images Used",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "damage_count",
+        "images_used"
+      ],
+      "title": "CaseSummary",
+      "type": "object"
+    },
+    "ClaimCategory": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "status": {
+          "const": "inferred",
+          "default": "inferred",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "ClaimCategory",
+      "type": "object"
+    },
+    "Concept": {
+      "additionalProperties": false,
+      "properties": {
+        "concept": {
+          "title": "Concept",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agreement"
+        }
+      },
+      "required": [
+        "concept",
+        "description"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "Damage": {
+      "additionalProperties": false,
+      "properties": {
+        "damage_id": {
+          "title": "Damage Id",
+          "type": "string"
+        },
+        "visual_damage_type": {
+          "$ref": "#/$defs/VisualType"
+        },
+        "claim_categories": {
+          "items": {
+            "$ref": "#/$defs/ClaimCategory"
+          },
+          "title": "Claim Categories",
+          "type": "array"
+        },
+        "component": {
+          "$ref": "#/$defs/ValueField"
+        },
+        "material": {
+          "$ref": "#/$defs/ValueField"
+        },
+        "visible_concepts": {
+          "items": {
+            "$ref": "#/$defs/Concept"
+          },
+          "title": "Visible Concepts",
+          "type": "array"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "measurements": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasurementsOut"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "insurer_indicators": {
+          "$ref": "#/$defs/InsurerIndicators"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/Uncertainty"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "damage_id",
+        "visual_damage_type",
+        "claim_categories",
+        "component",
+        "material",
+        "visible_concepts",
+        "location",
+        "severity",
+        "insurer_indicators",
+        "evidence",
+        "uncertainty",
+        "verified"
+      ],
+      "title": "Damage",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "title": "Observation",
+          "type": "string"
+        },
+        "rarity_support": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rarity Support"
+        },
+        "verification_agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verification Agreement"
+        },
+        "lookalike_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Lookalike Flags",
+          "type": "array"
+        },
+        "source_images": {
+          "items": {
+            "$ref": "#/$defs/SourceImage"
+          },
+          "title": "Source Images",
+          "type": "array"
+        },
+        "overlay_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overlay File"
+        }
+      },
+      "required": [
+        "observation",
+        "source_images"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExcludedImage": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_id",
+        "reason"
+      ],
+      "title": "ExcludedImage",
+      "type": "object"
+    },
+    "FileInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "capture_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capture Time"
+        }
+      },
+      "required": [
+        "format",
+        "width",
+        "height"
+      ],
+      "title": "FileInfo",
+      "type": "object"
+    },
+    "GateOut": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "PASS_WITH_WARNING",
+            "BLOCK"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "degraded": {
+          "default": false,
+          "title": "Degraded",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "GateOut",
+      "type": "object"
+    },
+    "ImageOut": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "file": {
+          "$ref": "#/$defs/FileInfo"
+        },
+        "quality": {
+          "$ref": "#/$defs/QualityOut"
+        },
+        "gate": {
+          "$ref": "#/$defs/GateOut"
+        },
+        "image_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Score"
+        },
+        "scene": {
+          "$ref": "#/$defs/SceneOut"
+        },
+        "user_mark": {
+          "$ref": "#/$defs/UserMarkOut"
+        },
+        "faces_blurred": {
+          "default": 0,
+          "title": "Faces Blurred",
+          "type": "integer"
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Of"
+        },
+        "damage_visible_pass1": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no",
+                "unclear"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Damage Visible Pass1"
+        },
+        "possible_false_alarms": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Possible False Alarms",
+          "type": "array"
+        },
+        "overlay_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overlay File"
+        }
+      },
+      "required": [
+        "image_id",
+        "file",
+        "quality",
+        "gate",
+        "scene",
+        "user_mark"
+      ],
+      "title": "ImageOut",
+      "type": "object"
+    },
+    "Indicator": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "visible",
+            "inferred",
+            "not_assessable"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    },
+    "InsurerIndicators": {
+      "additionalProperties": false,
+      "properties": {
+        "active_moisture": {
+          "$ref": "#/$defs/Indicator"
+        },
+        "onset": {
+          "$ref": "#/$defs/Indicator"
+        },
+        "previous_repair": {
+          "$ref": "#/$defs/Indicator"
+        }
+      },
+      "required": [
+        "active_moisture",
+        "onset",
+        "previous_repair"
+      ],
+      "title": "InsurerIndicators",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "best_view": {
+          "$ref": "#/$defs/BestView"
+        },
+        "views": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/BestView"
+          },
+          "title": "Views",
+          "type": "array"
+        },
+        "inside_user_mark": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inside User Mark"
+        }
+      },
+      "required": [
+        "description",
+        "best_view"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "MeasurementsOut": {
+      "additionalProperties": false,
+      "properties": {
+        "area_share_image": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area Share Image"
+        },
+        "area_share_box": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area Share Box"
+        },
+        "elongation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elongation"
+        },
+        "region_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Count"
+        },
+        "width_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "hairline",
+                "narrow",
+                "wide"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Class"
+        },
+        "absolute_size": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absolute Size"
+        },
+        "mask_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask Method"
+        }
+      },
+      "title": "MeasurementsOut",
+      "type": "object"
+    },
+    "QualityOut": {
+      "additionalProperties": false,
+      "properties": {
+        "sharpness": {
+          "title": "Sharpness",
+          "type": "number"
+        },
+        "exposure": {
+          "title": "Exposure",
+          "type": "number"
+        },
+        "resolution": {
+          "title": "Resolution",
+          "type": "number"
+        },
+        "overall": {
+          "title": "Overall",
+          "type": "number"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sharpness",
+        "exposure",
+        "resolution",
+        "overall"
+      ],
+      "title": "QualityOut",
+      "type": "object"
+    },
+    "RejectedFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "concepts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Concepts",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_id",
+        "concepts",
+        "reason"
+      ],
+      "title": "RejectedFinding",
+      "type": "object"
+    },
+    "RunInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "pipeline_version": {
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "taxonomy_version": {
+          "title": "Taxonomy Version",
+          "type": "string"
+        },
+        "models": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "object"
+        },
+        "timings_ms": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Timings Ms",
+          "type": "object"
+        },
+        "api_calls": {
+          "title": "Api Calls",
+          "type": "integer"
+        },
+        "tokens_in": {
+          "default": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "default": 0,
+          "title": "Tokens Out",
+          "type": "integer"
+        },
+        "cost_eur_est": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Eur Est"
+        },
+        "mode": {
+          "default": "batch",
+          "enum": [
+            "batch",
+            "interactive"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pipeline_version",
+        "taxonomy_version",
+        "models",
+        "timings_ms",
+        "api_calls"
+      ],
+      "title": "RunInfo",
+      "type": "object"
+    },
+    "SceneOut": {
+      "additionalProperties": false,
+      "properties": {
+        "relevant": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevant"
+        },
+        "indoor": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Indoor"
+        },
+        "room_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room Type"
+        },
+        "framing": {
+          "default": "unknown",
+          "enum": [
+            "close_up",
+            "medium",
+            "wide",
+            "unknown"
+          ],
+          "title": "Framing",
+          "type": "string"
+        },
+        "building_parts_visible": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Building Parts Visible",
+          "type": "array"
+        },
+        "occluded_fraction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occluded Fraction"
+        },
+        "scale_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale Reference"
+        }
+      },
+      "title": "SceneOut",
+      "type": "object"
+    },
+    "Severity": {
+      "additionalProperties": false,
+      "properties": {
+        "visible_extent_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "minor",
+                "moderate",
+                "extensive"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Visible Extent Class"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "visible_extent_class",
+        "basis"
+      ],
+      "title": "Severity",
+      "type": "object"
+    },
+    "SourceImage": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "image_id",
+        "weight"
+      ],
+      "title": "SourceImage",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "score"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "UserMarkOut": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "title": "Present",
+          "type": "boolean"
+        },
+        "bbox_norm": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox Norm"
+        }
+      },
+      "required": [
+        "present"
+      ],
+      "title": "UserMarkOut",
+      "type": "object"
+    },
+    "ValueField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "visible",
+            "inferred",
+            "not_assessable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "verified": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified"
+        },
+        "uncertain": {
+          "default": false,
+          "title": "Uncertain",
+          "type": "boolean"
+        },
+        "alternatives": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "ValueField",
+      "type": "object"
+    },
+    "VerificationSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "pass1_findings": {
+          "title": "Pass1 Findings",
+          "type": "integer"
+        },
+        "kept": {
+          "title": "Kept",
+          "type": "integer"
+        },
+        "rejected": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RejectedFinding"
+          },
+          "title": "Rejected",
+          "type": "array"
+        },
+        "status": {
+          "default": "done",
+          "enum": [
+            "done",
+            "not_run",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "any_damage_check": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Any Damage Check"
+        },
+        "grouping": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grouping"
+        }
+      },
+      "required": [
+        "pass1_findings",
+        "kept"
+      ],
+      "title": "VerificationSummary",
+      "type": "object"
+    },
+    "VisualType": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "visible",
+            "inferred",
+            "not_assessable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "secondary_types": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Secondary Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "VisualType",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "preliminary",
+        "final"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "case_status": {
+      "enum": [
+        "damage_found",
+        "no_damage_visible",
+        "insufficient_evidence",
+        "preliminary"
+      ],
+      "title": "Case Status",
+      "type": "string"
+    },
+    "damage_present": {
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ],
+      "title": "Damage Present",
+      "type": "string"
+    },
+    "images": {
+      "items": {
+        "$ref": "#/$defs/ImageOut"
+      },
+      "title": "Images",
+      "type": "array"
+    },
+    "images_excluded": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ExcludedImage"
+      },
+      "title": "Images Excluded",
+      "type": "array"
+    },
+    "damages": {
+      "items": {
+        "$ref": "#/$defs/Damage"
+      },
+      "title": "Damages",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/VerificationSummary"
+    },
+    "case_summary": {
+      "$ref": "#/$defs/CaseSummary"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "retake_advice": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Retake Advice",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/RunInfo"
+    }
+  },
+  "required": [
+    "case_id",
+    "stage",
+    "case_status",
+    "damage_present",
+    "images",
+    "damages",
+    "verification",
+    "case_summary",
+    "limitations",
+    "run"
+  ],
+  "title": "CaseResult",
+  "type": "object"
+}

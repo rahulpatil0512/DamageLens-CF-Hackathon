@@ -1,0 +1,11 @@
+*.egg-info/
+*.pyc
+.env
+.gradio/
+.pytest_cache/
+__pycache__/
+data/
+outputs/
+.venv/
+venv/
+*.zip

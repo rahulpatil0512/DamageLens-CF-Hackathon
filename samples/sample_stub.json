@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.0",
+  "case_id": "1xd79xr",
+  "stage": "final",
+  "case_status": "damage_found",
+  "damage_present": "yes",
+  "images": [
+    {
+      "image_id": "image_01",
+      "file": {
+        "format": "jpeg",
+        "width": 4032,
+        "height": 3024,
+        "capture_time": null
+      },
+      "quality": {
+        "sharpness": 0.81,
+        "exposure": 0.92,
+        "resolution": 1.0,
+        "overall": 0.88
+      },
+      "gate": {
+        "status": "PASS",
+        "reasons": []
+      },
+      "image_score": 0.74,
+      "scene": {
+        "indoor": true,
+        "room_type": "bathroom",
+        "framing": "close_up",
+        "building_parts_visible": [
+          "wall",
+          "tile"
+        ],
+        "occluded_fraction": 0.05
+      },
+      "user_mark": {
+        "present": false,
+        "bbox_norm": null
+      },
+      "faces_blurred": 0,
+      "duplicate_of": null
+    }
+  ],
+  "damages": [
+    {
+      "damage_id": "d1",
+      "visual_damage_type": {
+        "value": "biological_growth",
+        "status": "visible",
+        "confidence": 0.86
+      },
+      "claim_categories": [
+        {
+          "value": "mold_moisture",
+          "status": "inferred"
+        }
+      ],
+      "component": {
+        "value": "wall",
+        "status": "visible",
+        "verified": "3/3"
+      },
+      "material": {
+        "value": "painted_plaster",
+        "status": "inferred",
+        "verified": "2/3"
+      },
+      "visible_concepts": [
+        {
+          "concept": "dark_speckled_spots",
+          "agreement": "3/3"
+        }
+      ],
+      "location": {
+        "description": "upper right of the wall, next to the pipe",
+        "best_view": {
+          "image_id": "image_01",
+          "bbox_norm": [
+            0.58,
+            0.05,
+            0.76,
+            0.52
+          ]
+        }
+      },
+      "measurements": {
+        "area_share_image": 0.08,
+        "elongation": 3.1,
+        "region_count": 1,
+        "width_class": null,
+        "absolute_size": null,
+        "mask_method": "grabcut"
+      },
+      "severity": {
+        "visible_extent_class": "moderate",
+        "basis": "area 8% of image, 1 region"
+      },
+      "insurer_indicators": {
+        "active_moisture": {
+          "value": false,
+          "status": "visible"
+        },
+        "onset": {
+          "value": "gradual",
+          "status": "inferred"
+        },
+        "previous_repair": {
+          "value": false,
+          "status": "visible"
+        }
+      },
+      "evidence": {
+        "observation": "grey-black dots in a vertical band along the wall corner",
+        "rarity_support": true,
+        "verification_agreement": "3/3",
+        "source_images": [
+          {
+            "image_id": "image_01",
+            "weight": 1.0
+          }
+        ],
+        "overlay_file": "1xd79xr_d1.jpg"
+      },
+      "uncertainty": {
+        "level": "low",
+        "score": 0.15,
+        "reasons": []
+      }
+    }
+  ],
+  "case_summary": {
+    "text": "One mold-like growth area on a painted plaster wall, visible in 1 photo.",
+    "damage_count": 1,
+    "images_used": 1
+  },
+  "limitations": [
+    "Cause not assessable from image",
+    "No scale reference: sizes are relative"
+  ],
+  "retake_advice": [],
+  "run": {
+    "pipeline_version": "0.4.0",
+    "models": {
+      "pass1": "...",
+      "verify": "..."
+    },
+    "timings_ms": {
+      "prepare": 280,
+      "pass1": 2900,
+      "rarity": 410,
+      "verify": 1800,
+      "features": 12,
+      "total": 5100
+    },
+    "api_calls": 7,
+    "cost_eur_est": 0.004
+  }
+}

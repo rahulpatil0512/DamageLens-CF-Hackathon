@@ -1,0 +1,199 @@
+# DamageLens taxonomy v0 (lead-owned). Every model answer is restricted to these IDs.
+# Extend after reviewing ~100 dataset images; bump `version` and keep old IDs stable.
+version: "0.1"
+
+# Visible concepts the model may report, grouped by the visual damage type they indicate.
+# Text = short description shown to the model.
+concepts:
+  crack:
+    thin_dark_line: "thin dark line running through a surface, like a crack"
+    branching_lines: "several connected or branching crack lines (web or map pattern)"
+    crack_along_joint: "crack following a joint, edge or corner"
+    cracked_glass_pattern: "cracks or a fracture pattern inside glass"
+    cracked_tile: "crack running through a tile"
+  hole:
+    hole_opening: "hole or opening through a surface"
+    missing_chunk: "piece of material missing from a surface or edge"
+  break_detachment:
+    broken_part: "part that is broken, snapped or split"
+    detached_piece: "piece that has come loose or fallen off"
+    missing_tile: "tile missing from a tiled area"
+    loose_fitting: "fitting, cover or element visibly loose or hanging"
+    shattered_glass: "shattered or smashed glass"
+    fresh_fracture_edges: "clean, light-coloured fresh break edges"
+  surface_wear:
+    scratch: "scratch or scrape mark on a surface"
+    chipped_edge: "chipped edge or corner"
+    gouge: "deep gouge or dent with removed material"
+    dent: "dent or depression without removed material"
+    abrasion: "worn, rubbed-off surface area"
+  coating_failure:
+    peeling_paint: "paint peeling or flaking off"
+    flaking_plaster: "plaster crumbling, flaking or spalling"
+    bubbling_blistering: "bubbles or blisters in paint or surface layer"
+    peeling_film_foil: "film, foil or veneer peeling off"
+    exposed_substrate: "underlying material exposed where the surface layer is missing"
+  staining:
+    yellow_brown_stain: "yellow or brown stain on a surface"
+    tide_marks_rings: "tide marks or repeated ring-shaped stain edges"
+    dark_discoloration: "dark grey or black discoloured area"
+    drip_marks: "vertical drip or run marks"
+  moisture_indicators:
+    wet_sheen: "surface looks wet or glossy from water"
+    water_droplets: "visible water drops"
+    standing_water: "standing water or puddle"
+    efflorescence_white_salt: "white powdery or crystal salt deposits on masonry or plaster"
+    swelling_warping: "material swollen, warped or cupped"
+  biological_growth:
+    dark_speckled_spots: "clusters of small dark speckled spots, mould-like"
+    fuzzy_growth: "fuzzy or furry growth, mould-like"
+  burn_soot:
+    soot_deposit: "black soot deposit"
+    scorch_mark: "scorch or burn mark"
+    melted_material: "melted or deformed plastic from heat"
+  deformation:
+    bulge: "bulge or bump in a surface"
+    sagging: "sagging or drooping surface"
+    gap_between_elements: "gap opened between boards, panels or elements"
+    misalignment: "element visibly misaligned or out of position"
+    pry_marks: "pry or lever marks at a door, window or lock"
+  corrosion:
+    rust: "rust (orange-brown corrosion) on metal"
+    green_verdigris: "green corrosion on copper or brass"
+  joint_sealant_failure:
+    gap_in_silicone: "gap or detachment in a silicone or sealant joint"
+    cracked_grout: "cracked or crumbling grout"
+    missing_grout: "grout missing between tiles"
+    moldy_sealant: "dark spots on silicone or sealant"
+  previous_repair:
+    tape_or_putty_patch: "tape, putty or improvised patch"
+    filler_patch: "filled or patched area"
+    mismatched_paint: "repainted area with a different colour or texture"
+  other:
+    droppings: "animal or pest droppings"
+    gnaw_marks: "gnaw or bite marks"
+    other_visible_damage: "other clearly visible damage not listed"
+
+# Normal things that look like damage. Asked during verification to catch false alarms.
+lookalikes:
+  normal_joint_or_grout_line: "a normal joint, seam or grout line (not a crack)"
+  normal_wood_grain_or_texture: "normal wood grain, stone pattern or surface texture"
+  shadow_or_reflection: "only a shadow, reflection or lighting effect"
+  surface_dirt_or_dust: "only dirt, dust or residue that could be wiped off"
+  decorative_pattern: "an intended decorative pattern or design"
+  intentional_design_feature: "an intended opening, fixture or design feature"
+
+lookalikes_by_type:
+  crack: [normal_joint_or_grout_line, shadow_or_reflection]
+  hole: [intentional_design_feature, shadow_or_reflection]
+  surface_wear: [normal_wood_grain_or_texture, surface_dirt_or_dust]
+  staining: [surface_dirt_or_dust, shadow_or_reflection]
+  moisture_indicators: [shadow_or_reflection, surface_dirt_or_dust]
+  biological_growth: [surface_dirt_or_dust, decorative_pattern]
+  burn_soot: [surface_dirt_or_dust, shadow_or_reflection]
+  default: [shadow_or_reflection, surface_dirt_or_dust]
+
+components: [wall, ceiling, floor, window_frame, window_glass, window_sill, door, door_frame, door_hardware,
+  roof, gutter, facade, stairs, railing, tile, grout, silicone_joint, countertop, cabinet, sink, toilet,
+  bathtub_shower, pipe, valve_fitting, radiator, boiler_heater, ac_unit, socket_switch, cable, light_fixture,
+  appliance, parquet_wood_floor, laminate_vinyl_floor, carpet, skirting_board, insulation, beam_rafter,
+  elevator, other, unknown]
+
+materials: [painted_plaster, plaster, concrete, brick, stone, ceramic, porcelain_enamel, glass, wood, laminate,
+  vinyl_plastic, metal_steel, metal_copper, metal_zinc, aluminium, silicone, grout, wallpaper, fabric,
+  insulation_material, unknown]
+
+room_types: [bathroom, kitchen, living_room, bedroom, hallway_stairs, basement, attic, balcony_terrace,
+  exterior, roof_area, garage, utility_room, other, unknown]
+
+# Materials that are physically plausible per component. Anything else becomes "unknown".
+component_materials:
+  window_glass: [glass]
+  silicone_joint: [silicone]
+  grout: [grout]
+  parquet_wood_floor: [wood, laminate]
+  laminate_vinyl_floor: [laminate, vinyl_plastic, wood]
+  pipe: [metal_steel, metal_copper, metal_zinc, vinyl_plastic, aluminium]
+  valve_fitting: [metal_steel, metal_copper, vinyl_plastic, aluminium]
+  radiator: [metal_steel, aluminium]
+  toilet: [ceramic, porcelain_enamel, vinyl_plastic]
+  sink: [ceramic, porcelain_enamel, metal_steel, stone, vinyl_plastic]
+  bathtub_shower: [ceramic, porcelain_enamel, metal_steel, vinyl_plastic, glass, stone]
+  tile: [ceramic, porcelain_enamel, stone, glass]
+  wall: [painted_plaster, plaster, concrete, brick, stone, wallpaper, ceramic, wood, insulation_material, vinyl_plastic]
+  ceiling: [painted_plaster, plaster, concrete, wood, wallpaper, insulation_material, vinyl_plastic]
+  roof: [metal_zinc, metal_steel, aluminium, ceramic, concrete, wood, stone, vinyl_plastic, insulation_material]
+  gutter: [metal_zinc, metal_steel, metal_copper, aluminium, vinyl_plastic]
+
+component_groups:
+  walls_ceiling: [wall, ceiling, skirting_board, insulation]
+  floor: [floor, parquet_wood_floor, laminate_vinyl_floor, carpet, stairs]
+  tiles: [tile, grout]
+  plumbing: [pipe, valve_fitting, sink, toilet, bathtub_shower]
+  heating: [radiator, boiler_heater, ac_unit]
+  electrical: [socket_switch, cable, light_fixture]
+  window: [window_frame, window_glass, window_sill]
+  door: [door, door_frame, door_hardware]
+  roof: [roof, gutter, beam_rafter]
+  facade: [facade]
+  elevator: [elevator]
+  wet_joint: [silicone_joint, bathtub_shower]
+
+claim_categories: [water_damage, electrical, mold_moisture, heating_ac, plumbing, windows_doors, flooring,
+  walls_ceiling, roof, facade, elevator, fire, pest, glass_breakage, burglary_vandalism, storm_hail, odor, other]
+
+# Rules: every matching rule adds its categories (multi-label). Conditions inside one rule are AND-ed.
+# types: visual damage types; groups: component groups; components: explicit components;
+# concepts_any: any of these verified concepts; materials: material of the finding;
+# scene_any / scene_none: building parts listed in the image scene.
+claim_rules:
+  - {types: [biological_growth], add: [mold_moisture]}
+  - {concepts_any: [moldy_sealant], add: [mold_moisture]}
+  - {types: [staining, moisture_indicators], groups: [walls_ceiling], add: [water_damage, walls_ceiling]}
+  - {types: [staining, moisture_indicators], groups: [floor], add: [water_damage, flooring]}
+  - {types: [staining, moisture_indicators, corrosion, joint_sealant_failure], groups: [plumbing], add: [plumbing]}
+  - {types: [moisture_indicators], groups: [plumbing], add: [water_damage]}
+  - {types: [corrosion, staining, moisture_indicators], groups: [heating], add: [heating_ac]}
+  - {types: [burn_soot], groups: [electrical], add: [electrical, fire]}
+  - {types: [burn_soot], add: [fire]}
+  - {types: [crack, break_detachment], components: [window_glass], add: [windows_doors, glass_breakage]}
+  - {types: [crack, break_detachment], materials: [glass], add: [glass_breakage]}
+  - {types: [crack, break_detachment, deformation, coating_failure, joint_sealant_failure, surface_wear, hole], groups: [window, door], add: [windows_doors]}
+  - {concepts_any: [pry_marks], add: [burglary_vandalism]}
+  - {types: [crack, break_detachment, deformation, surface_wear, hole, moisture_indicators], groups: [floor], add: [flooring]}
+  - {types: [crack, coating_failure, hole, deformation, break_detachment, surface_wear], groups: [walls_ceiling], add: [walls_ceiling]}
+  - {types: [crack, break_detachment, joint_sealant_failure, staining, surface_wear, hole], groups: [tiles], scene_any: [floor], scene_none: [wall], add: [flooring]}
+  - {types: [crack, break_detachment, joint_sealant_failure, staining, surface_wear, hole], groups: [tiles], scene_any: [wall], add: [walls_ceiling]}
+  - {groups: [plumbing], add: [plumbing]}
+  - {groups: [heating], add: [heating_ac]}
+  - {components: [valve_fitting, pipe], scene_any: [radiator, boiler_heater], add: [heating_ac]}
+  - {groups: [window, door], add: [windows_doors]}
+  - {groups: [electrical], add: [electrical]}
+  - {components: [silicone_joint], scene_any: [window_frame, window_sill, window_glass], add: [windows_doors]}
+  - {components: [silicone_joint], scene_any: [bathtub_shower, sink, toilet], add: [plumbing]}
+  - {groups: [roof], add: [roof]}
+  - {groups: [facade], add: [facade]}
+  - {groups: [elevator], add: [elevator]}
+  - {concepts_any: [droppings, gnaw_marks], add: [pest]}
+
+# Used only when no rule above matched: the category of the component's group (instead of "other").
+claim_defaults_by_group:
+  walls_ceiling: [walls_ceiling]
+  floor: [flooring]
+  tiles: [walls_ceiling]
+  plumbing: [plumbing]
+  heating: [heating_ac]
+  electrical: [electrical]
+  window: [windows_doors]
+  door: [windows_doors]
+  roof: [roof]
+  facade: [facade]
+  elevator: [elevator]
+  wet_joint: [plumbing]
+
+# Insurer-relevant indicators derived from verified concepts (status "inferred" unless noted).
+indicators:
+  active_moisture: [wet_sheen, water_droplets, standing_water]
+  onset_gradual: [tide_marks_rings, rust, green_verdigris, efflorescence_white_salt, dark_speckled_spots, fuzzy_growth, moldy_sealant]
+  onset_sudden: [shattered_glass, fresh_fracture_edges, broken_part]
+  previous_repair: [tape_or_putty_patch, filler_patch, mismatched_paint]
